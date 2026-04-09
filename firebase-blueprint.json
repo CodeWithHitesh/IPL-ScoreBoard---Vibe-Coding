@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Match": {
+      "title": "Match",
+      "description": "A cricket match document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teamA": { "type": "object" },
+        "teamB": { "type": "object" },
+        "status": { "type": "string", "enum": ["live", "completed", "upcoming"] },
+        "venue": { "type": "string" },
+        "scoreA": { "type": "object" },
+        "scoreB": { "type": "object" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "result": { "type": "string" },
+        "lastEvent": { "type": "string" },
+        "winProbability": { "type": "number" },
+        "aiInsight": { "type": "string" }
+      },
+      "required": ["id", "teamA", "teamB", "status"]
+    },
+    "FanPulse": {
+      "title": "FanPulse",
+      "description": "Real-time fan engagement metrics",
+      "type": "object",
+      "properties": {
+        "heatLevel": { "type": "number", "description": "0-100 scale of fan activity" },
+        "reactionCount": { "type": "number" },
+        "lastReaction": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Live and historical match data"
+    },
+    "/fanPulse/global": {
+      "schema": "FanPulse",
+      "description": "Global fan engagement state"
+    }
+  }
+}

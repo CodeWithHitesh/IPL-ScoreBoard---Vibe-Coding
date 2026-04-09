@@ -1,0 +1,89 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: matches
+// Document ID: matchId (e.g., 'match-live')
+// Fields:
+//   - id: string (required)
+//   - teamA: map (required)
+//   - teamB: map (required)
+//   - status: string (required, enum: ['live', 'completed', 'upcoming'])
+//   - venue: string
+//   - scoreA: map
+//   - scoreB: map
+//   - startTime: string (ISO 8601)
+//   - result: string
+//   - lastEvent: string
+//   - winProbability: number (0-100)
+//   - aiInsight: string
+//
+// Collection: fanPulse
+// Document ID: 'global'
+// Fields:
+//   - heatLevel: number (0-100)
+//   - reactionCount: number
+//   - lastReaction: string
+//
+// ===============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "hiteshmalhotra622@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidMatch(data) {
+      return data.keys().hasAll(['id', 'teamA', 'teamB', 'status']) &&
+             data.status in ['live', 'completed', 'upcoming'] &&
+             data.id is string &&
+             data.teamA is map &&
+             data.teamB is map;
+    }
+
+    function isValidFanPulse(data) {
+      return data.keys().hasAll(['heatLevel', 'reactionCount']) &&
+             data.heatLevel is number &&
+             data.heatLevel >= 0 && data.heatLevel <= 100 &&
+             data.reactionCount is number;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /matches/{matchId} {
+      // Publicly readable for the broadcast experience
+      allow read: if true;
+      
+      // Separate rules for create/update vs delete
+      allow create, update: if isAdmin() && isValidMatch(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /fanPulse/global {
+      allow read: if true;
+      
+      // Fans can increment reaction counts and heat levels
+      // In a real app, we'd use atomic increments and rate limiting
+      allow update: if isAuthenticated() && isValidFanPulse(request.resource.data);
+      allow create: if isAdmin() && isValidFanPulse(request.resource.data);
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

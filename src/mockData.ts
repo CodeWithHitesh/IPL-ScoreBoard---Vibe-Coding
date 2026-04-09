@@ -1,0 +1,110 @@
+import { Match } from './types';
+
+export const IPL_TEAMS = {
+  CSK: { id: 'CSK', name: 'Chennai Super Kings', shortName: 'CSK', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=CSK&backgroundColor=ffcd00', color: '#FFFF00' },
+  MI: { id: 'MI', name: 'Mumbai Indians', shortName: 'MI', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=MI&backgroundColor=004ba0', color: '#004BA0' },
+  RCB: { id: 'RCB', name: 'Royal Challengers Bengaluru', shortName: 'RCB', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=RCB&backgroundColor=ec1c24', color: '#EC1C24' },
+  KKR: { id: 'KKR', name: 'Kolkata Knight Riders', shortName: 'KKR', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=KKR&backgroundColor=3a225d', color: '#3A225D' },
+  GT: { id: 'GT', name: 'Gujarat Titans', shortName: 'GT', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=GT&backgroundColor=1b2133', color: '#1B2133' },
+  SRH: { id: 'SRH', name: 'Sunrisers Hyderabad', shortName: 'SRH', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=SRH&backgroundColor=f26522', color: '#F26522' },
+  RR: { id: 'RR', name: 'Rajasthan Royals', shortName: 'RR', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=RR&backgroundColor=ea1a85', color: '#EA1A85' },
+  LSG: { id: 'LSG', name: 'Lucknow Super Giants', shortName: 'LSG', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=LSG&backgroundColor=005087', color: '#005087' },
+  DC: { id: 'DC', name: 'Delhi Capitals', shortName: 'DC', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=DC&backgroundColor=00008b', color: '#00008B' },
+  PBKS: { id: 'PBKS', name: 'Punjab Kings', shortName: 'PBKS', logo: 'https://api.dicebear.com/7.x/initials/svg?seed=PBKS&backgroundColor=ed1b24', color: '#ED1B24' },
+};
+
+export const MOCK_MATCH: Match = {
+  id: 'match-live',
+  teamA: IPL_TEAMS.KKR,
+  teamB: IPL_TEAMS.LSG,
+  status: 'live',
+  venue: 'Eden Gardens, Kolkata',
+  toss: 'LSG won the toss and elected to bowl',
+  currentInnings: 1,
+  battingTeamId: 'KKR',
+  scoreA: { runs: 142, wickets: 3, overs: 14.2 },
+  scoreB: { runs: 0, wickets: 0, overs: 0 },
+  lastBalls: ['1', '4', '0', 'W', '6', '1'],
+  striker: { name: 'Shreyas Iyer', runs: 56, balls: 34, fours: 5, sixes: 2 },
+  nonStriker: { name: 'Rinku Singh', runs: 24, balls: 18, fours: 2, sixes: 1 },
+  bowler: { name: 'Ravi Bishnoi', overs: 3.2, runs: 28, wickets: 1, maidens: 0, economy: 8.4 },
+  commentary: [
+    { id: 'c1', text: 'Bishnoi to Iyer, 1 run, tossed up on middle, driven to long-on.', type: 'ball', timestamp: Date.now(), over: 14, ball: 2 },
+    { id: 'c2', text: 'Bishnoi to Iyer, FOUR! Beautiful inside-out shot over extra cover.', type: 'boundary', timestamp: Date.now() - 60000, over: 14, ball: 1 },
+    { id: 'c3', text: 'End of over 14. KKR 137/3. Iyer 51*, Singh 24*', type: 'event', timestamp: Date.now() - 120000, over: 14, ball: 0 }
+  ],
+  history: [
+    { over: 0, runs: 0 },
+    { over: 5, runs: 45 },
+    { over: 10, runs: 94 },
+    { over: 14, runs: 137 },
+  ],
+  wagonWheel: [
+    { angle: 15, distance: 90, runs: 6 },
+    { angle: 45, distance: 85, runs: 4 },
+    { angle: 90, distance: 40, runs: 1 },
+    { angle: 135, distance: 95, runs: 4 },
+    { angle: 200, distance: 80, runs: 4 },
+    { angle: 270, distance: 60, runs: 2 },
+    { angle: 315, distance: 95, runs: 6 },
+    { angle: 345, distance: 85, runs: 4 },
+  ],
+  fielding: [
+    { id: 'wk', name: 'Wicketkeeper', angle: 180, distance: 15 },
+    { id: 'bwl', name: 'Bowler', angle: 0, distance: 15 },
+    { id: 'slip', name: 'First Slip', angle: 165, distance: 20 },
+    { id: 'point', name: 'Point', angle: 90, distance: 45 },
+    { id: 'cover', name: 'Cover', angle: 45, distance: 50 },
+    { id: 'midoff', name: 'Mid-off', angle: 15, distance: 45 },
+    { id: 'midon', name: 'Mid-on', angle: 345, distance: 45 },
+    { id: 'midwicket', name: 'Mid-wicket', angle: 315, distance: 50 },
+    { id: 'squareleg', name: 'Square Leg', angle: 270, distance: 45 },
+    { id: 'fineleg', name: 'Fine Leg', angle: 225, distance: 85 },
+    { id: 'thirdman', name: 'Third Man', angle: 135, distance: 85 },
+  ],
+};
+
+export const PREVIOUS_MATCH: Match = {
+  id: 'match-prev',
+  teamA: IPL_TEAMS.SRH,
+  teamB: IPL_TEAMS.KKR,
+  status: 'completed',
+  venue: 'MA Chidambaram Stadium, Chennai',
+  scoreA: { runs: 113, wickets: 10, overs: 18.3 },
+  scoreB: { runs: 114, wickets: 2, overs: 10.3 },
+  battingTeamId: 'KKR',
+  currentInnings: 2,
+  striker: { name: 'Venkatesh Iyer', runs: 52 },
+  nonStriker: { name: 'Shreyas Iyer', runs: 6 },
+  bowler: { name: 'Shahbaz Ahmed' },
+  commentary: [],
+  history: [],
+  wagonWheel: [],
+  fielding: [],
+  result: 'KKR won by 8 wickets',
+  lastBalls: [],
+};
+
+export const UPCOMING_MATCHES: Match[] = [
+  {
+    id: 'match-next',
+    teamA: IPL_TEAMS.RCB,
+    teamB: IPL_TEAMS.CSK,
+    status: 'upcoming',
+    venue: 'M. Chinnaswamy Stadium, Bengaluru',
+    startTime: new Date('2026-04-15T19:30:00+05:30').getTime(),
+    scoreA: { runs: 0, wickets: 0, overs: 0 },
+    scoreB: { runs: 0, wickets: 0, overs: 0 },
+    battingTeamId: '',
+    currentInnings: 1,
+    striker: { name: '' },
+    nonStriker: { name: '' },
+    bowler: { name: '' },
+    commentary: [],
+    history: [],
+    wagonWheel: [],
+    fielding: [],
+    lastBalls: [],
+  }
+];
+
